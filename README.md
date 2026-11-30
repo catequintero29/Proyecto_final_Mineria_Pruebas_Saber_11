@@ -42,13 +42,20 @@ Se implementaron técnicas de minería descriptiva y predictiva, incluyendo sele
 
 ## Despliegue
 
-El proyecto contempla la integración de los tres modelos predictivos seleccionados en una única aplicación web desarrollada con Streamlit, permitiendo al usuario ingresar las características de un estudiante y obtener:
+El proyecto integra los modelos descriptivos y predictivos seleccionados en una única aplicación web desarrollada con Streamlit.
 
-- Puntaje estimado de matemáticas.
-- Nivel de desempeño esperado en inglés.
-- Perfil estudiantil asignado.
+La aplicación permite realizar análisis individuales y masivos mediante cuatro funcionalidades:
 
-**Enlace de la aplicación:** pendiente de despliegue.
+- Predicción del puntaje de matemáticas.
+- Predicción del nivel de desempeño en inglés.
+- Clasificación predictiva de perfiles estudiantiles mediante una red neuronal.
+- Asignación de perfiles estudiantiles mediante el modelo K-means.
+
+Además, permite descargar plantillas de entrada, validar la información ingresada y exportar los resultados obtenidos.
+
+**Acceso a la aplicación:**
+
+[Aplicación interactiva – Minería de Datos Saber 11](https://proyectofinalmineriapruebassaber11-irgqvqkwovnqguu66nrk7l.streamlit.app/)
 
 ## Consideraciones éticas
 
