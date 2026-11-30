@@ -47,8 +47,8 @@ PROFILE_TEXT = {
 MODES = {
     'ingles': ('Desempeño en inglés', 'Estima uno de los niveles A−, A1, A2, B1 y B+ a partir de las características del estudiante.'),
     'matematicas': ('Puntaje de matemáticas', 'Estima el puntaje de matemáticas en la escala de 0 a 100.'),
-    'perfiles': ('Clasificación de perfiles', 'Utiliza la red neuronal de Cate para predecir uno de los cuatro perfiles construidos mediante clustering.'),
-    'clustering': ('Agrupación con KMeans', 'Asigna el estudiante al centroide más cercano del modelo original de clustering de Cate.'),
+    'perfiles': ('Clasificación de perfiles', 'Utiliza una red neuronal para predecir uno de los cuatro perfiles construidos mediante clustering.'),
+    'clustering': ('Agrupación con KMeans', 'Asigna el estudiante al centroide más cercano del modelo original de clustering.'),
 }
 
 def key_text(value):
@@ -66,18 +66,37 @@ def locate(*names):
 
 @st.cache_resource(show_spinner=False)
 def load_bundle(mode):
-    # Solo se cargan los artefactos propios del repositorio, nunca archivos del usuario.
+
     if mode == 'ingles':
-        return {'model': joblib.load(locate('modelo_ingles_nn.pkl'))}
+        return {
+            'model': joblib.load(
+                locate('models/2_modelo_ingles_nn.pkl')
+            )
+        }
+
     if mode == 'perfiles':
-        return {'model': joblib.load(locate('modelo-clasificacion-perfiles.pkl'))}
+        return {
+            'model': joblib.load(
+                locate('models/3_2_modelo-clasificacion-perfiles.pkl')
+            )
+        }
+
     if mode == 'matematicas':
         return {
-            'model': joblib.load(locate('modelo_red_neuronal - copia.pkl', 'modelo_red_neuronal.pkl')),
-            'scaler': joblib.load(locate('escalador_edad - copia.pkl', 'escalador_edad.pkl')),
-            'columns': list(joblib.load(locate('columnas_modelo - copia.pkl', 'columnas_modelo.pkl'))),
+            'model': joblib.load(
+                locate('models/1_modelo_red_neuronal - copia.pkl')
+            ),
+            'scaler': joblib.load(
+                locate('models/1_escalador_edad - copia.pkl')
+            ),
+            'columns': list(joblib.load(
+                locate('models/1_columnas_modelo - copia.pkl')
+            )),
         }
-    return joblib.load(locate('KMeans_Perfiles.joblib'))
+
+    return joblib.load(
+        locate('models/3_1_KMeans_Perfiles.joblib')
+    )
 
 
 def get_schema(mode, bundle):
@@ -368,9 +387,9 @@ def main():
             st.write('Red neuronal con capas ocultas de 16 y 8 neuronas. F1 macro promedio: 0,3410; exactitud promedio: 46,20 %, en validación cruzada estratificada de 10 particiones.')
             st.write('La preparación del CSV y la selección de variables se realizaron previamente sobre el conjunto completo. No se reservó una prueba final independiente. Los resultados son una comparación interna y no certifican desempeño futuro.')
         elif mode == 'matematicas':
-            st.write('Red neuronal de regresión de Dairo. Evaluación de prueba reportada: MAE 8,91 puntos y RMSE 11,17. Las predicciones se limitan a la escala oficial de 0 a 100.')
+            st.write('Red neuronal de regresión para estimar el puntaje de matemáticas. Evaluación de prueba reportada: MAE 8,91 puntos y RMSE 11,17. Las predicciones se limitan a la escala oficial de 0 a 100.')
         elif mode == 'perfiles':
-            st.write('Red neuronal de clasificación de Cate con capas de 8 y 4 neuronas. Predice etiquetas generadas previamente por KMeans; reproducir esas etiquetas no equivale a predecir desempeño académico.')
+            st.write('Red neuronal de clasificación con capas de 8 y 4 neuronas. Predice etiquetas generadas previamente por KMeans; reproducir esas etiquetas no equivale a predecir desempeño académico.')
         else:
             st.write('KMeans con cuatro grupos, codificación mixta y ponderación de las variables categóricas. Silueta reportada: 0,1216, que indica baja separación entre grupos; los perfiles se utilizan con fines descriptivos.')
         if mode in ('perfiles', 'clustering'):
